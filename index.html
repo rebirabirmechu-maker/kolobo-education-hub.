@@ -37,4 +37,86 @@ box-shadow:0 8px 0 #0006,inset 0 1px #fff6;transition:.15s;animation:rise .6s ea
 <input id="email" type="email">
 <input id="pass" type="password">
 <button class="go" id="enter"></button>
-</d
+</div>
+
+<div class="box hide" id="homeBox">
+<h1 id="title"></h1>
+<div class="g" id="grades"></div>
+<div class="grid" id="list"></div>
+</div>
+
+<div class="box hide" id="subBox">
+<h1 id="subName"></h1>
+<div class="grid" id="features"></div><br>
+<button class="go" id="back"></button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=["en","om","am"];
+const T={
+email:["Email","Imeelii","ኢሜይል"],pass:["Password","Jecha darbii","ፓስዎርድ"],
+enter:["Log in","Seeni","ግባ"],title:["Subjects","Barnoota","ትምህርቶች"],
+back:["Back","Deebi'i","ተመለስ"],grade:["Grade","Kutaa","ክፍል"],
+soon:["Coming soon","Dhiyootti dhufa","በቅርቡ ይመጣል"],
+fill:["Fill in both fields","Lamaan isaanii guuti","ሁለቱንም ሙላ"]};
+const S=[
+["🗣️","Afaan Oromoo","Afaan Oromoo","አፋን ኦሮሞ"],
+["🔤","English","Afaan Ingilizii","እንግሊዘኛ"],
+["✍️","Amharic","Amaariffa","አማርኛ"],
+["➗","Mathematics","Herrega","ሒሳብ"],
+["🧬","Biology","Baayoloojii","ባዮሎጂ"],
+["🧪","Chemistry","Keemistirii","ኬሚስትሪ"],
+["⚛️","Physics","Fiiziksii","ፊዚክስ"],
+["🏛️","History","Seenaa","ታሪክ"],
+["🌍","Geography","Ji'oogiraafii","ጂኦግራፊ"],
+["📈","Economics","Ikoonoomiksii","ኢኮኖሚክስ"],
+["🤝","Citizenship","Barnoota Lammummaa","የዜግነት ትምህርት"],
+["💻","IT","Teeknooloojii Odeeffannoo","ኢንፎርሜሽን ቴክኖሎጂ"]];
+const F=[
+["📚","Textbook","Kitaaba","መጽሐፍ"],
+["👩‍🏫","Teacher guide","Qajeelcha barsiisaa","የመምህር መመሪያ"],
+["🎬","Videos","Viidiyoo","ቪዲዮ"],
+["📝","Short notes","Yaadannoo gabaabaa","አጭር ማስታወሻ"],
+["🃏","Flashcards","Kaardii","ፍላሽ ካርድ"],
+["❓","Quiz","Gaaffii","ኪውዝ"],
+["🤖","AI tutor","Barsiisaa AI","ኤአይ አስተማሪ"]];
+let i=0,grade=9,current=0;
+
+function cards(el,data,click){
+el.innerHTML="";
+data.forEach((d,n)=>{
+const b=document.createElement("button");
+b.className="card";b.style.animationDelay=n*.05+"s";
+b.innerHTML="<b>"+d[0]+"</b>"+d[i+1];
+b.onclick=()=>click(n);
+el.appendChild(b);
+});
+}
+function show(id){
+["loginBox","homeBox","subBox"].forEach(x=>$(x).classList.toggle("hide",x!==id));
+scrollTo(0,0);
+}
+function draw(){
+L.forEach((l,n)=>$(l).classList.toggle("on",n===i));
+$("email").placeholder=T.email[i];$("pass").placeholder=T.pass[i];
+["enter","title","back"].forEach(k=>$(k).textContent=T[k][i]);
+$("grades").innerHTML="";
+[9,10,11,12].forEach(g=>{
+const b=document.createElement("button");
+b.textContent=T.grade[i]+" "+g;
+if(g===grade)b.className="on";
+b.onclick=()=>{grade=g;draw()};
+$("grades").appendChild(b);
+});
+cards($("list"),S,n=>{current=n;draw();show("subBox")});
+$("subName").textContent=S[current][i+1]+" - "+grade;
+cards($("features"),F,()=>alert(T.soon[i]));
+}
+L.forEach((l,n)=>$(l).onclick=()=>{i=n;draw()});
+$("enter").onclick=()=>$("email").value&&$("pass").value?show("homeBox"):alert(T.fill[i]);
+$("back").onclick=()=>show("homeBox");
+draw();
+</script>
+</body>
+</html>

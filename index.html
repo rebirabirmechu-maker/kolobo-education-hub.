@@ -18,7 +18,7 @@ h1{text-align:center;font-size:24px;margin:10px 0 18px}
 input{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:14px;background:#fff2;color:#fff;font-size:16px}
 .go{width:100%;padding:14px;border-radius:14px;font-weight:700;color:#000;background:#ffc93c;box-shadow:0 7px 0 #b36b00}
 .go:active{transform:translateY(5px);box-shadow:0 2px 0 #b36b00}
-.g{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.g{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{padding:18px 8px;border-radius:20px;text-align:center;background:linear-gradient(145deg,#fff3,#fff1);
 box-shadow:0 8px 0 #0006,inset 0 1px #fff6;transition:.15s;animation:rise .6s ease backwards}
@@ -42,6 +42,7 @@ box-shadow:0 8px 0 #0006,inset 0 1px #fff6;transition:.15s;animation:rise .6s ea
 <div class="box hide" id="homeBox">
 <h1 id="title"></h1>
 <div class="g" id="grades"></div>
+<div class="g hide" id="streams"></div>
 <div class="grid" id="list"></div>
 </div>
 
@@ -60,6 +61,9 @@ enter:["Log in","Seeni","ግባ"],title:["Subjects","Barnoota","ትምህርቶ�
 back:["Back","Deebi'i","ተመለስ"],grade:["Grade","Kutaa","ክፍል"],
 soon:["Coming soon","Dhiyootti dhufa","በቅርቡ ይመጣል"],
 fill:["Fill in both fields","Lamaan isaanii guuti","ሁለቱንም ሙላ"]};
+const ST=[
+["Natural Science","Saayinsii Uumamaa","የተፈጥሮ ሳይንስ"],
+["Social Science","Saayinsii Hawaasaa","የማህበራዊ ሳይንስ"]];
 const S=[
 ["🗣️","Afaan Oromoo","Afaan Oromoo","አፋን ኦሮሞ"],
 ["🔤","English","Afaan Ingilizii","እንግሊዘኛ"],
@@ -73,6 +77,8 @@ const S=[
 ["📈","Economics","Ikoonoomiksii","ኢኮኖሚክስ"],
 ["🤝","Citizenship","Barnoota Lammummaa","የዜግነት ትምህርት"],
 ["💻","IT","Teeknooloojii Odeeffannoo","ኢንፎርሜሽን ቴክኖሎጂ"]];
+const NAT=[0,1,2,3,6,5,4,10,11];
+const SOC=[0,1,2,3,7,8,9,10,11];
 const F=[
 ["📚","Textbook","Kitaaba","መጽሐፍ"],
 ["👩‍🏫","Teacher guide","Qajeelcha barsiisaa","የመምህር መመሪያ"],
@@ -81,7 +87,7 @@ const F=[
 ["🃏","Flashcards","Kaardii","ፍላሽ ካርድ"],
 ["❓","Quiz","Gaaffii","ኪውዝ"],
 ["🤖","AI tutor","Barsiisaa AI","ኤአይ አስተማሪ"]];
-let i=0,grade=9,current=0;
+let i=0,grade=9,stream=0,current=0;
 
 function cards(el,data,click){
 el.innerHTML="";
@@ -101,6 +107,7 @@ function draw(){
 L.forEach((l,n)=>$(l).classList.toggle("on",n===i));
 $("email").placeholder=T.email[i];$("pass").placeholder=T.pass[i];
 ["enter","title","back"].forEach(k=>$(k).textContent=T[k][i]);
+
 $("grades").innerHTML="";
 [9,10,11,12].forEach(g=>{
 const b=document.createElement("button");
@@ -109,8 +116,24 @@ if(g===grade)b.className="on";
 b.onclick=()=>{grade=g;draw()};
 $("grades").appendChild(b);
 });
-cards($("list"),S,n=>{current=n;draw();show("subBox")});
-$("subName").textContent=S[current][i+1]+" - "+grade;
+
+const upper=grade>=11;
+$("streams").classList.toggle("hide",!upper);
+$("streams").innerHTML="";
+if(upper){
+ST.forEach((s,n)=>{
+const b=document.createElement("button");
+b.textContent=s[i];
+if(n===stream)b.className="on";
+b.onclick=()=>{stream=n;draw()};
+$("streams").appendChild(b);
+});
+}
+
+const ids=upper?(stream===0?NAT:SOC):S.map((_,n)=>n);
+const data=ids.map(n=>S[n]);
+cards($("list"),data,n=>{current=ids[n];draw();show("subBox")});
+$("subName").textContent=S[current][i+1]+" - "+T.grade[i]+" "+grade;
 cards($("features"),F,()=>alert(T.soon[i]));
 }
 L.forEach((l,n)=>$(l).onclick=()=>{i=n;draw()});

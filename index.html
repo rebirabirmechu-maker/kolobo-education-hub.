@@ -6,68 +6,35 @@
 <title>Kolobo Education Hub</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
-body{min-height:100vh;display:grid;place-items:center;color:#fff;
-background:radial-gradient(circle at 20% 20%,#2b5cff,#0a1240 60%,#050820);overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;animation:float 8s ease-in-out infinite}
-.o1{width:220px;height:220px;background:#ffc93c;top:8%;left:-60px}
-.o2{width:260px;height:260px;background:#7a3cff;bottom:5%;right:-80px;animation-delay:2s}
-@keyframes float{50%{transform:translateY(-30px)}}
+body{min-height:100vh;color:#fff;padding:70px 16px 30px;
+background:radial-gradient(circle at 20% 0,#2b5cff,#0a1240 60%,#050820) fixed}
 .lang{position:absolute;top:16px;right:16px;display:flex;gap:6px}
-.lang button{padding:6px 12px;border-radius:20px;border:0;background:#ffffff30;color:#fff}
-.lang button.on{background:#ffc93c;color:#000}
-.card{position:relative;width:90%;max-width:360px;padding:32px 24px;border-radius:28px;
-background:#ffffff18;backdrop-filter:blur(18px);border:1px solid #ffffff40;
-box-shadow:0 30px 60px #0008,inset 0 1px #fff4;animation:rise 1s ease backwards;transition:transform .2s}
-@keyframes rise{from{opacity:0;transform:translateY(60px) rotateX(25deg)}}
-h1{font-size:26px;text-align:center;margin-bottom:6px}
-p{text-align:center;opacity:.8;margin-bottom:22px}
-input{width:100%;padding:14px;margin-bottom:14px;border-radius:14px;border:0;background:#ffffff25;color:#fff;outline:0;font-size:16px}
-input::placeholder{color:#fffa}
-.go{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#000;
-background:linear-gradient(135deg,#ffd75e,#ff9f1c);box-shadow:0 8px 0 #b36b00,0 18px 30px #0006;transition:.15s}
-.go:active{transform:translateY(6px);box-shadow:0 2px 0 #b36b00}
+button{cursor:pointer;border:0;color:#fff;font-size:14px}
+.lang button,.g button{padding:8px 14px;border-radius:20px;background:#fff3}
+button.on{background:#ffc93c;color:#000;font-weight:700}
+.box{max-width:420px;margin:auto;animation:rise .7s ease backwards}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+h1{text-align:center;font-size:24px;margin:10px 0 18px}
+input{width:100%;padding:14px;margin-bottom:12px;border:0;border-radius:14px;background:#fff2;color:#fff;font-size:16px}
+.go{width:100%;padding:14px;border-radius:14px;font-weight:700;color:#000;background:#ffc93c;box-shadow:0 7px 0 #b36b00}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #b36b00}
+.g{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:18px 8px;border-radius:20px;text-align:center;background:linear-gradient(145deg,#fff3,#fff1);
+box-shadow:0 8px 0 #0006,inset 0 1px #fff6;transition:.15s;animation:rise .6s ease backwards}
+.card:active{transform:perspective(500px) rotateX(15deg) scale(.95)}
+.card b{display:block;font-size:34px;margin-bottom:6px}
+.hide{display:none}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
 <div class="lang">
-<button onclick="setLang('en')" id="en">English</button>
-<button onclick="setLang('om')" id="om">Oromoo</button>
-<button onclick="setLang('am')" id="am">አማርኛ</button>
+<button id="en">English</button><button id="om">Oromoo</button><button id="am">አማርኛ</button>
 </div>
-<div class="card" id="card">
-<h1>Kolobo Education Hub</h1>
-<p id="sub"></p>
+
+<div class="box" id="loginBox">
+<h1>🎓 Kolobo Education Hub</h1>
 <input id="email" type="email">
 <input id="pass" type="password">
-<button class="go" id="btn" onclick="login()"></button>
-</div>
-<script>
-const T={
-en:{sub:"Log in to your learning",email:"Email",pass:"Password",btn:"Log in",fill:"Please fill in both fields",soon:"Login is coming in the next step!"},
-om:{sub:"Barumsa keetti seeni",email:"Imeelii",pass:"Jecha darbii",btn:"Seeni",fill:"Maaloo lamaan isaanii guuti",soon:"Seensi tarkaanfii itti aanutti dhufa!"},
-am:{sub:"ወደ ትምህርትህ ግባ",email:"ኢሜይል",pass:"ፓስዎርድ",btn:"ግባ",fill:"እባክህ ሁለቱንም ሙላ",soon:"ሎጊን በቀጣዩ ደረጃ ይመጣል!"}
-};
-let lang="en";
-function setLang(l){
-lang=l;
-localStorage.setItem("kolobo-lang",l);
-document.documentElement.lang=l;
-document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.id===l));
-sub.textContent=T[l].sub;
-email.placeholder=T[l].email;
-pass.placeholder=T[l].pass;
-btn.textContent=T[l].btn;
-}
-function login(){
-alert(email.value && pass.value ? T[lang].soon : T[lang].fill);
-}
-card.addEventListener("mousemove",e=>{
-const r=card.getBoundingClientRect();
-card.style.transform=`perspective(900px) rotateY(${(e.clientX-r.left-r.width/2)/20}deg) rotateX(${-(e.clientY-r.top-r.height/2)/20}deg)`;
-});
-card.addEventListener("mouseleave",()=>card.style.transform="");
-setLang(localStorage.getItem("kolobo-lang")||"en");
-</script>
-</body>
-</html>
+<button class="go" id="enter"></button>
+</d

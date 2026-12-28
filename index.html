@@ -6,64 +6,70 @@
 <title>Kolobo Education Hub</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;color:#fff;padding:78px 16px 110px;overflow-x:hidden;
-background:radial-gradient(ellipse at 15% 0,#1f4bff 0,transparent 50%),radial-gradient(ellipse at 100% 100%,#0a7bff 0,transparent 45%),#040a2a;background-attachment:fixed}
-.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.4;z-index:-1;animation:float 9s ease-in-out infinite}
-.o1{width:240px;height:240px;background:#ffb800;top:10%;left:-90px}
-.o2{width:280px;height:280px;background:#00d4ff;bottom:0;right:-110px;animation-delay:3s}
-@keyframes float{50%{transform:translate(20px,-40px) scale(1.1)}}
-@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.94)}}
-@keyframes glow{50%{box-shadow:0 0 40px #3d8bffcc,inset 0 0 20px #3d8bff55}}
+body{min-height:100vh;color:#fff;padding:76px 16px 120px;overflow-x:hidden;background:#05061a}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 10%,#5b2cff55,transparent 45%),radial-gradient(circle at 85% 30%,#00e5c855,transparent 40%),radial-gradient(circle at 50% 100%,#ff3d9a44,transparent 45%),#05061a;animation:hue 18s linear infinite}
+@keyframes hue{50%{filter:hue-rotate(60deg)}}
+.dot{position:fixed;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.6;z-index:-1;animation:up linear infinite}
+@keyframes up{from{transform:translateY(105vh)}to{transform:translateY(-10vh)}}
+@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.92)}}
+@keyframes shine{to{transform:translateX(260%)}}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes fill{from{width:0}}
 button{cursor:pointer;border:0;color:#fff;font-size:14px}
 .hide{display:none!important}
-.lang{position:fixed;top:14px;right:14px;display:flex;gap:4px;padding:4px;border-radius:30px;background:#ffffff1f;backdrop-filter:blur(14px);border:1px solid #fff3;z-index:5}
+.lang{position:fixed;top:14px;right:14px;display:flex;gap:3px;padding:4px;border-radius:30px;background:#ffffff18;backdrop-filter:blur(14px);border:1px solid #fff3;z-index:9}
 .lang button{padding:8px 12px;border-radius:24px;background:transparent}
-.on{background:linear-gradient(135deg,#ffe066,#ff9f1c)!important;color:#1a1200!important;font-weight:700;box-shadow:0 4px 14px #ff9f1c88}
-.box{max-width:440px;margin:auto;animation:rise .7s cubic-bezier(.2,.9,.3,1.2) backwards}
-.logo{text-align:center;font-size:90px;filter:drop-shadow(0 10px 24px #3d8bff);animation:float 5s ease-in-out infinite}
-.big{font-size:60px}
-h1{text-align:center;font-size:26px;margin:8px 0 10px;background:linear-gradient(90deg,#fff,#ffe9a6);-webkit-background-clip:text;color:transparent}
-.tag{text-align:center;opacity:.85;margin-bottom:28px}
-.glass{padding:22px;border-radius:26px;background:linear-gradient(145deg,#ffffff2e,#ffffff0d);backdrop-filter:blur(18px);border:1px solid #6fa8ff66;box-shadow:0 30px 60px #0009,inset 0 1px #fff6;animation:glow 4s infinite}
-input{width:100%;padding:15px;margin-bottom:14px;border:1px solid #fff3;border-radius:16px;background:#00000050;color:#fff;font-size:16px;outline:0}
-input:focus{border-color:#6fa8ff;box-shadow:0 0 0 3px #3d8bff55}
-.go{width:100%;padding:15px;border-radius:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(180deg,#4d9bff,#1d4fe0);box-shadow:0 8px 0 #0f2a8a,0 20px 30px #0007;transition:.12s}
-.go:active{transform:translateY(7px);box-shadow:0 1px 0 #0f2a8a}
-.gold{color:#1a1200;background:linear-gradient(180deg,#ffe066,#ff9f1c);box-shadow:0 8px 0 #a86200,0 20px 30px #0007}
-.gold:active{box-shadow:0 1px 0 #a86200}
+.on{background:linear-gradient(135deg,#00e5c8,#5b8cff)!important;color:#02101a!important;font-weight:800;box-shadow:0 0 18px #00e5c899}
+.box{max-width:440px;margin:auto;animation:rise .8s cubic-bezier(.2,.9,.3,1.15) backwards}
+.scene{perspective:800px;width:130px;height:130px;margin:30px auto 40px;animation:bob 4s ease-in-out infinite}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube u{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;text-decoration:none;background:linear-gradient(145deg,#ffffff30,#ffffff08);border:1px solid #ffffff66;box-shadow:inset 0 0 40px #00e5c866,0 0 30px #5b2cff88}
+.f1{transform:translateZ(65px)}.f2{transform:rotateY(90deg) translateZ(65px)}.f3{transform:rotateY(180deg) translateZ(65px)}
+.f4{transform:rotateY(-90deg) translateZ(65px)}.f5{transform:rotateX(90deg) translateZ(65px)}.f6{transform:rotateX(-90deg) translateZ(65px)}
+h1{text-align:center;font-size:27px;margin:6px 0 10px;letter-spacing:1px;background:linear-gradient(90deg,#fff,#00e5c8,#ff7ad9);-webkit-background-clip:text;color:transparent}
+.tag{text-align:center;opacity:.8;margin-bottom:28px}
+.glass{padding:22px;border-radius:28px;background:linear-gradient(145deg,#ffffff26,#ffffff08);backdrop-filter:blur(20px);border:1px solid #ffffff44;box-shadow:0 30px 70px #000a,inset 0 1px #fff7}
+input{width:100%;padding:15px;margin-bottom:14px;border:1px solid #fff3;border-radius:16px;background:#00000055;color:#fff;font-size:16px;outline:0}
+input:focus{border-color:#00e5c8;box-shadow:0 0 0 3px #00e5c855}
+.go{width:100%;padding:16px;border-radius:18px;font-size:16px;font-weight:800;color:#02101a;background:linear-gradient(135deg,#00e5c8,#5b8cff);box-shadow:0 8px 0 #0b4f8a,0 22px 34px #0009,0 0 30px #00e5c855;transition:.12s}
+.go:active{transform:translateY(7px);box-shadow:0 1px 0 #0b4f8a}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-.row button{padding:10px 16px;border-radius:30px;background:linear-gradient(180deg,#ffffff38,#ffffff14);border:1px solid #fff3;box-shadow:0 5px 0 #0005}
-.row button:active{transform:translateY(4px);box-shadow:0 1px 0 #0005}
+.row button{padding:10px 16px;border-radius:30px;background:#ffffff1c;border:1px solid #fff3;box-shadow:0 5px 0 #0006}
+.row button:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{--h:220;padding:22px 8px 18px;border-radius:24px;text-align:center;font-weight:600;line-height:1.3;
-background:linear-gradient(150deg,hsl(var(--h) 90% 62%),hsl(calc(var(--h) + 40) 85% 38%));
-box-shadow:0 10px 0 hsl(var(--h) 80% 22%),0 26px 34px #000a,inset 0 2px 0 #fff7,inset 0 -8px 16px #0003;
-transition:transform .15s,box-shadow .15s;animation:rise .6s cubic-bezier(.2,.9,.3,1.2) backwards;position:relative;overflow:hidden}
-.card:active{transform:translateY(8px) scale(.97);box-shadow:0 2px 0 hsl(var(--h) 80% 22%),0 8px 14px #000a}
-.card b{display:block;font-size:38px;margin-bottom:8px;filter:drop-shadow(0 6px 6px #0006)}
-.hello{font-size:22px;font-weight:800;margin-bottom:4px}
-.info{display:flex;gap:12px;margin:16px 0}
-.info div{flex:1;padding:14px;border-radius:20px;text-align:center;background:linear-gradient(145deg,#ffffff2a,#ffffff0d);border:1px solid #6fa8ff55}
-.info b{display:block;font-size:22px;color:#ffd75e}
-.nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 24px);max-width:440px;display:flex;justify-content:space-around;padding:8px;border-radius:26px;background:#0a1a5acc;backdrop-filter:blur(16px);border:1px solid #6fa8ff66;box-shadow:0 14px 34px #000a,0 0 24px #3d8bff66;z-index:6}
-.nav button{background:transparent;padding:8px 10px;border-radius:18px;font-size:11px;opacity:.75}
-.nav button span{display:block;font-size:22px}
-.nav button.act{opacity:1;background:#3d8bff44}
+.card{--h:220;position:relative;overflow:hidden;padding:24px 8px 18px;border-radius:26px;text-align:center;font-weight:700;line-height:1.3;
+background:linear-gradient(150deg,hsl(var(--h) 85% 58%),hsl(calc(var(--h) + 50) 80% 30%));
+box-shadow:0 10px 0 hsl(var(--h) 70% 18%),0 28px 40px #000b,inset 0 2px 0 #fff8,inset 0 -10px 20px #0004;
+transition:transform .15s,box-shadow .15s;animation:rise .6s cubic-bezier(.2,.9,.3,1.15) backwards}
+.card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+.card:active{transform:translateY(8px) scale(.97);box-shadow:0 2px 0 hsl(var(--h) 70% 18%),0 8px 14px #000b}
+.card b{display:block;font-size:42px;margin-bottom:8px;filter:drop-shadow(0 8px 6px #0008)}
+.hello{font-size:24px;font-weight:800}
+.stats{display:flex;gap:12px;margin:16px 0}
+.stats div{flex:1;padding:14px;border-radius:22px;text-align:center;background:linear-gradient(145deg,#ffffff26,#ffffff08);border:1px solid #fff3;font-size:13px}
+.stats b{display:block;font-size:24px;color:#00e5c8}
+.bar{height:12px;border-radius:10px;background:#ffffff22;margin:6px 0 20px;overflow:hidden}
+.bar i{display:block;width:78%;height:100%;border-radius:10px;background:linear-gradient(90deg,#00e5c8,#ffe066);animation:fill 1.6s ease backwards;box-shadow:0 0 14px #00e5c8}
+.nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 24px);max-width:440px;display:flex;justify-content:space-around;padding:8px;border-radius:30px;background:#0b0f3acc;backdrop-filter:blur(18px);border:1px solid #ffffff44;box-shadow:0 16px 40px #000c,0 0 30px #5b2cff66;z-index:8}
+.nav button{background:transparent;padding:8px 10px;border-radius:20px;font-size:11px;opacity:.7;transition:.2s}
+.nav button span{display:block;font-size:23px}
+.nav button.act{opacity:1;background:#00e5c833;transform:translateY(-8px) scale(1.12);box-shadow:0 8px 20px #00e5c855}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
+<div class="bg"></div>
 <div class="lang"><button id="en">English</button><button id="om">Oromoo</button><button id="am">አማርኛ</button></div>
 
 <div class="box" id="splash">
-<div class="logo big">🎓</div>
+<div class="scene"><div class="cube"><u class="f1">🎓</u><u class="f2">🧬</u><u class="f3">➗</u><u class="f4">⚛️</u><u class="f5">🌍</u><u class="f6">📚</u></div></div>
 <h1>KOLOBO EDUCATION HUB</h1>
 <p class="tag" data-k="tagline"></p>
-<button class="go gold" id="start" data-k="start"></button>
+<button class="go" id="go1" data-k="getStarted"></button>
 </div>
 
 <div class="box hide" id="loginBox">
-<div class="logo">👥</div>
+<div class="scene" style="width:90px;height:90px"><div class="cube"><u class="f1" style="font-size:36px">🎓</u><u class="f2" style="font-size:36px">📚</u><u class="f3" style="font-size:36px">🧪</u><u class="f4" style="font-size:36px">💻</u><u class="f5" style="font-size:36px">🤖</u><u class="f6" style="font-size:36px">🏆</u></div></div>
 <h1 data-k="welcome"></h1>
 <p class="tag" data-k="signin"></p>
 <div class="glass">
@@ -76,10 +82,12 @@ transition:transform .15s,box-shadow .15s;animation:rise .6s cubic-bezier(.2,.9,
 <div class="box hide" id="homeBox">
 <div class="hello" data-k="hello"></div>
 <p data-k="keep"></p>
-<div class="info">
+<div class="stats">
 <div><span data-k="grade"></span><b id="gnum">9</b></div>
 <div><span data-k="year"></span><b>2026/27</b></div>
 </div>
+<span data-k="progress"></span>
+<div class="bar"><i></i></div>
 <div class="grid" id="tiles"></div>
 </div>
 
@@ -97,11 +105,11 @@ transition:transform .15s,box-shadow .15s;animation:rise .6s cubic-bezier(.2,.9,
 </div>
 
 <div class="nav hide" id="nav">
-<button id="n1"><span>🏠</span><i data-k="nHome"></i></button>
-<button id="n2"><span>📚</span><i data-k="nBooks"></i></button>
-<button id="n3"><span>🤖</span><i data-k="nAI"></i></button>
-<button id="n4"><span>📊</span><i data-k="nRes"></i></button>
-<button id="n5"><span>👤</span><i data-k="nProf"></i></button>
+<button id="n1"><span>🏠</span><em data-k="nHome"></em></button>
+<button id="n2"><span>📚</span><em data-k="nBooks"></em></button>
+<button id="n3"><span>🤖</span><em data-k="nAI"></em></button>
+<button id="n4"><span>📊</span><em data-k="nRes"></em></button>
+<button id="n5"><span>👤</span><em data-k="nProf"></em></button>
 </div>
 
 <script>
@@ -116,11 +124,12 @@ social:["Social Science","Saayinsii Hawaasaa","ማህበራዊ ሳይንስ"],
 soon:["Coming soon","Dhiyootti dhufa","በቅርቡ ይመጣል"],
 fill:["Fill in both fields","Lamaan isaanii guuti","ሁለቱንም ሙላ"],
 tagline:["Your learning journey starts here","Imala barnootaa kee as jalqaba","የትምህርት ጉዞህ እዚህ ይጀምራል"],
-start:["Get Started →","Jalqabi →","ጀምር →"],
+getStarted:["Get Started →","Jalqabi →","ጀምር →"],
 welcome:["Welcome Back!","Baga nagaan dhufte!","እንኳን ደህና መጣህ!"],
 signin:["Sign in to continue","Itti fufuuf seeni","ለመቀጠል ግባ"],
-hello:["Hello 👋","Akkam 👋","ሰላም 👋"],
+hello:["Hello, student 👋","Akkam, barataa 👋","ሰላም ተማሪ 👋"],
 keep:["Keep learning, you're doing great!","Barachuu itti fufi!","መማርህን ቀጥል፣ በጣም ጥሩ ነህ!"],
+progress:["Your progress","Guddina kee","እድገትህ"],
 nHome:["Home","Mana","ዋና"],nBooks:["Books","Kitaaba","መጻሕፍት"],nAI:["AI","AI","ኤአይ"],nRes:["Results","Bu'aa","ውጤት"],nProf:["Profile","Piroofaayilii","መገለጫ"]};
 const S=[
 ["🗣️","Afaan Oromoo","Afaan Oromoo","አፋን ኦሮሞ",150],
@@ -155,6 +164,14 @@ const NAT=[0,1,2,3,6,5,4,10,11];
 const SOC=[0,1,2,3,7,8,9,10,11];
 let i=0,grade=9,stream="nat",current=0;
 
+for(let n=0;n<22;n++){
+const d=document.createElement("div");d.className="dot";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(8+Math.random()*14)+"s";
+d.style.animationDelay=(-Math.random()*20)+"s";
+d.style.opacity=.2+Math.random()*.5;
+document.body.appendChild(d);
+}
 function cards(el,data,idx,click){
 el.innerHTML="";
 idx.forEach((k,n)=>{
@@ -162,7 +179,7 @@ const d=data[k];
 const b=document.createElement("button");
 b.className="card";
 b.style.setProperty("--h",d[4]);
-b.style.animationDelay=n*.05+"s";
+b.style.animationDelay=n*.06+"s";
 b.innerHTML="<b>"+d[0]+"</b>"+d[i+1];
 b.onclick=()=>click(k);
 el.appendChild(b);
@@ -207,12 +224,23 @@ $("subName").textContent=S[current][i+1]+" - "+T.grade[i]+" "+grade;
 cards($("features"),F,[0,1,2,3,4,5,6],soon);
 }
 L.forEach((l,n)=>$(l).onclick=()=>{i=n;draw()});
-$("start").onclick=()=>show("loginBox");
+$("go1").onclick=()=>show("loginBox");
 $("enter").onclick=()=>$("email").value&&$("pass").value?show("homeBox"):alert(T.fill[i]);
 $("back").onclick=()=>show("listBox");
 $("n1").onclick=()=>show("homeBox");
 $("n2").onclick=()=>show("listBox");
 ["n3","n4","n5"].forEach(n=>$(n).onclick=soon);
+
+document.addEventListener("pointermove",e=>{
+const c=e.target.closest&&e.target.closest(".card");
+if(!c)return;
+const r=c.getBoundingClientRect();
+c.style.transform="perspective(600px) rotateY("+((e.clientX-r.left-r.width/2)/9)+"deg) rotateX("+(-(e.clientY-r.top-r.height/2)/9)+"deg)";
+});
+document.addEventListener("pointerout",e=>{
+const c=e.target.closest&&e.target.closest(".card");
+if(c)c.style.transform="";
+});
 draw();
 show("splash");
 </script>
